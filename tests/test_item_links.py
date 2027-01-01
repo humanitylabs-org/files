@@ -22,7 +22,9 @@ class ItemLinks(unittest.TestCase):
             self.assertNotIn(' ', place, 'the shell refuses a place with a space')
             self.assertEqual(unquote(place), 'files/Documents/My plan #1 (50%).md')
             self.assertEqual(ns['files_find']('plan')['results'][0]['link'], made['link'])
-            self.assertEqual(ns['files_list']('Documents')['items'][0]['link'], made['link'])
+            open(os.path.join(os.fsencode(tmp), b'Documents', b'caf\xe9.txt'), 'w').close()  # a Latin-1 name from an old zip
+            self.assertIn('caf%25E9.txt', ''.join(i['link'] for i in ns['files_list']('Documents')['items']))
+            self.assertIn(made['link'], [i['link'] for i in ns['files_list']('Documents')['items']])
 
 
 if __name__ == '__main__':

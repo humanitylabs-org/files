@@ -286,8 +286,9 @@ services:
 
       def _link(rel):
           """A relative link that opens this file or folder in Files inside Wizard (wizard-os#2017, wizard-os
-          spec/ITEM_LINKS.md): File Browser's own address for it, `files/<path>` under the app's."""
-          return "/wizard-os-home/?open=files&page=" + urllib.parse.quote("files/" + urllib.parse.quote(rel), safe="")
+          spec/ITEM_LINKS.md): File Browser's own address for it, `files/<path>` under the app's.
+          By its bytes, so an old name that is not valid UTF-8 still lists."""
+          return "/wizard-os-home/?open=files&page=" + urllib.parse.quote("files/" + urllib.parse.quote(os.fsencode(rel)), safe="")
 
 
       def _entry(full, rel):
