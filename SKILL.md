@@ -20,4 +20,4 @@ Files is the owner's own folder on this box. The Files app shows it, and every o
 - There is no delete tool on purpose. If the owner wants something removed, tell them to do it in the Files app.
 - Hidden (dot) files and anything outside the Files folder are off limits.
 - Put new things where the owner expects them: documents in `Documents/`, videos in `Videos/`, edited videos in `Videos/Edited/`.
-- After saving, tell the owner the exact path so they can find it in the Files app.
+- Every file and folder comes with a `link` that opens exactly that one in Files. After saving, or when you mention one, give it as a Markdown link with its name, copied exactly, and say which folder it is in.

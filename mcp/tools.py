@@ -34,19 +34,28 @@ def _safe(path, must_exist=True):
     return full, "/".join(parts)
 
 
+def _link(rel):
+    """A relative link that opens this file or folder in Files inside Wizard (wizard-os#2017, wizard-os
+    spec/ITEM_LINKS.md): File Browser's own address for it, `files/<path>` under the app's.
+    By its bytes, so an old name that is not valid UTF-8 still lists."""
+    return "/wizard-os-home/?open=files&page=" + urllib.parse.quote("files/" + urllib.parse.quote(os.fsencode(rel)), safe="")
+
+
 def _entry(full, rel):
     st = os.stat(full)
     is_dir = os.path.isdir(full)
     out = {"path": rel or "/", "name": os.path.basename(full) if rel else "Files",
            "type": "folder" if is_dir else "file",
-           "modified": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(st.st_mtime))}
+           "modified": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(st.st_mtime)),
+           "link": _link(rel)}
     if not is_dir:
         out["size"] = st.st_size
     return out
 
 
 @tool("files_list", "List a folder in the owner's Files (the shared folder every app uses). "
-      "Paths are relative to Files, e.g. '' for the top, 'Videos' or 'Documents/Taxes'.",
+      "Paths are relative to Files, e.g. '' for the top, 'Videos' or 'Documents/Taxes'. "
+      "Each entry has a `link` that opens it in Files: when you mention one to the owner, give it as a Markdown link, copied exactly.",
       {"path": {"type": "string", "description": "Folder inside Files; empty for the top"},
        "limit": {"type": "integer", "description": "Max entries, default 200, up to 500"}})
 def files_list(path="", limit=200):
